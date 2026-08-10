@@ -377,6 +377,7 @@
       <div class="field full"><label>Código del link</label><input id="sellerCode" required></div>
       <label class="check full"><input id="sellerActive" type="checkbox" checked> Vendedor activo</label>
       <span class="field-hint" style="grid-column:1/-1" id="sellerLinkHint"></span>
+      <div class="field"><label>Comisión (%)</label><input id="sellerCommission" type="number" min="0" max="100" step="0.01" required></div>
       <div class="field full"><label>Email de acceso</label><input id="sellerEmail" type="email" autocomplete="off"></div>
       <div class="field"><label>Contraseña temporal</label><input id="sellerPassword" autocomplete="off" placeholder="Mínimo 8 caracteres"></div>
       <span class="field-hint" style="grid-column:1/-1" id="sellerAccountHint"></span>
@@ -757,18 +758,16 @@ function sellerSales(s){
 }
 function renderSellers(){
  document.getElementById("newSeller").hidden=!canWrite("sellers");
- const commission=Number(siteTexts.find(t=>t.key==="seller_commission_percent")?.value)||0;
- const note=document.getElementById("sellerCommissionNote");
- if(note)note.textContent=commission+"%";
  document.getElementById("sellerRows").innerHTML=sellers.length?sellers.map(s=>{
    const stats=sellerSales(s);
    const link=`${location.origin}/?v=${encodeURIComponent(s.code)}`;
-   return `<tr><td><strong>${escapeHtml(s.name)}</strong>${s.user_id?"":'<br><small style="color:var(--muted)">Sin cuenta de acceso</small>'}</td><td><div class="row-actions"><input readonly value="${escapeHtml(link)}" style="border:1px solid var(--slate-200,#e2e8f0);border-radius:8px;padding:6px 8px;font-size:.82rem;width:190px" onclick="this.select()"><button type="button" data-seller-copy="${escapeHtml(link)}" title="Copiar link">⧉</button></div></td><td>${stats.count}</td><td><strong>${money(stats.total)}</strong></td><td>${money(stats.total*commission/100)}</td><td><span class="pill ${s.active?"":"off"}">${s.active?"Activo":"Inactivo"}</span></td><td>${canWrite("sellers")?`<div class="row-actions"><button data-seller-edit="${s.id}" title="Editar">✎</button><button data-seller-toggle="${s.id}" title="${s.active?"Desactivar":"Activar"}">${s.active?"◉":"○"}</button>${perms.remove?`<button data-seller-delete="${s.id}" title="Eliminar">⌫</button>`:""}</div>`:""}</td></tr>`;
+   const commissionCell=s.commission_percent==null?"—":`${money(stats.total*s.commission_percent/100)} <small style="color:var(--muted)">(${s.commission_percent}%)</small>`;
+   return `<tr><td><strong>${escapeHtml(s.name)}</strong>${s.user_id?"":'<br><small style="color:var(--muted)">Sin cuenta de acceso</small>'}</td><td><div class="row-actions"><input readonly value="${escapeHtml(link)}" style="border:1px solid var(--slate-200,#e2e8f0);border-radius:8px;padding:6px 8px;font-size:.82rem;width:190px" onclick="this.select()"><button type="button" data-seller-copy="${escapeHtml(link)}" title="Copiar link">⧉</button></div></td><td>${stats.count}</td><td><strong>${money(stats.total)}</strong></td><td>${commissionCell}</td><td><span class="pill ${s.active?"":"off"}">${s.active?"Activo":"Inactivo"}</span></td><td>${canWrite("sellers")?`<div class="row-actions"><button data-seller-edit="${s.id}" title="Editar">✎</button><button data-seller-toggle="${s.id}" title="${s.active?"Desactivar":"Activar"}">${s.active?"◉":"○"}</button>${perms.remove?`<button data-seller-delete="${s.id}" title="Eliminar">⌫</button>`:""}</div>`:""}</td></tr>`;
  }).join(""):`<tr><td colspan="7" class="empty">Todavía no hay vendedores.</td></tr>`;
 }
 async function loadSellers(){
  if(!remoteMode)return;
- const {data,error}=await db.from("sellers").select("*").order("created_at",{ascending:false});
+ const {data,error}=await db.rpc("sellers_for_staff");
  sellers=error?[]:(data||[]);
  renderSellers();
 }
@@ -1402,6 +1401,7 @@ function openSellerModal(id){
  document.getElementById("sellerName").value=s?.name||"";
  document.getElementById("sellerCode").value=s?.code||"";
  document.getElementById("sellerActive").checked=s?.active??true;
+ document.getElementById("sellerCommission").value=s?s.commission_percent:(Number(siteTexts.find(t=>t.key==="seller_commission_percent")?.value)||10);
  document.getElementById("sellerLinkHint").textContent=s?`Link: ${location.origin}/?v=${s.code}`:"El código sale del nombre; lo podés cambiar antes de guardar.";
  const hasAccount=Boolean(s?.user_id);
  document.getElementById("sellerEmail").closest(".field").hidden=hasAccount;
@@ -1420,8 +1420,10 @@ document.getElementById("sellerForm").onsubmit=async e=>{
  const id=document.getElementById("sellerId").value;
  const existing=sellers.find(x=>x.id===id);
  const needsAccount=!existing?.user_id;
- const row={name:document.getElementById("sellerName").value.trim(),code:slugify(document.getElementById("sellerCode").value),active:document.getElementById("sellerActive").checked};
+ const commission=Number(document.getElementById("sellerCommission").value);
+ const row={name:document.getElementById("sellerName").value.trim(),code:slugify(document.getElementById("sellerCode").value),active:document.getElementById("sellerActive").checked,commission_percent:commission};
  if(!row.name||!row.code)return toast("Completá nombre y código.");
+ if(!Number.isFinite(commission)||commission<0||commission>100)return toast("La comisión debe ser un número entre 0 y 100.");
  const email=document.getElementById("sellerEmail").value.trim();
  const password=document.getElementById("sellerPassword").value;
  if(needsAccount){
