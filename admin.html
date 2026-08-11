@@ -164,7 +164,7 @@
         <div class="panel"><div class="panel-head"><h3>Todos los productos</h3><div class="tools"><input class="search" id="productSearch" placeholder="Buscar producto…"><button class="btn" id="restoreDemo">Restaurar demo</button></div></div><div class="table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Estado</th><th></th></tr></thead><tbody id="productRows"></tbody></table></div></div>
       </section>
       <section class="view" id="categories"><div class="intro"><div><h2>Categorías</h2><p>Organizá las dos líneas de productos con libertad.</p></div><button class="btn primary" id="newCategory">+ Nueva categoría</button></div><div class="panel"><div class="panel-head"><h3>Categorías</h3></div><div id="categoryList"></div></div></section>
-      <section class="view" id="orders"><div class="intro"><div><h2>Pedidos y ventas</h2><p>Seguimiento operativo de cada compra.</p></div></div><div class="notice" id="ordersNotice">El listado ya está listo. Los pedidos aparecerán al activar el checkout público.</div><div class="panel"><div class="panel-head"><h3 id="ordersSummary">Pedidos</h3><div class="tools order-tools"><input class="search" id="orderSearch" placeholder="Buscar por nombre, teléfono, email o #"><select id="orderPeriod"><option value="all">Todo el tiempo</option><option value="today">Hoy</option><option value="7d">Últimos 7 días</option><option value="month">Este mes</option><option value="prev">Mes anterior</option><option value="pickmonth">Elegir mes…</option><option value="range">Rango de fechas…</option></select><input type="month" id="orderMonth" hidden><input type="date" id="orderFrom" hidden aria-label="Desde"><input type="date" id="orderTo" hidden aria-label="Hasta"><select id="orderCategory"><option value="all">Todas las categorías</option></select><select id="orderStatusFilter"><option value="all">Todos los estados</option><option value="pending">Pendiente</option><option value="paid">Pagado</option><option value="preparing">Preparando</option><option value="shipped">Enviado</option><option value="completed">Completado</option><option value="cancelled">Cancelado</option></select><button class="btn" id="orderClear">Limpiar</button></div></div><div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th><th></th></tr></thead><tbody id="orderRows"></tbody></table></div></div></section>
+      <section class="view" id="orders"><div class="intro"><div><h2 id="ordersTitle">Pedidos y ventas</h2><p id="ordersDesc">Seguimiento operativo de cada compra.</p></div></div><div class="notice" id="ordersNotice">El listado ya está listo. Los pedidos aparecerán al activar el checkout público.</div><div class="panel"><div class="panel-head"><h3 id="ordersSummary">Pedidos</h3><div class="tools order-tools"><input class="search" id="orderSearch" placeholder="Buscar por nombre, teléfono, email o #"><select id="orderPeriod"><option value="all">Todo el tiempo</option><option value="today">Hoy</option><option value="7d">Últimos 7 días</option><option value="month">Este mes</option><option value="prev">Mes anterior</option><option value="pickmonth">Elegir mes…</option><option value="range">Rango de fechas…</option></select><input type="month" id="orderMonth" hidden><input type="date" id="orderFrom" hidden aria-label="Desde"><input type="date" id="orderTo" hidden aria-label="Hasta"><select id="orderCategory"><option value="all">Todas las categorías</option></select><select id="orderStatusFilter"><option value="all">Todos los estados</option><option value="pending">Pendiente</option><option value="paid">Pagado</option><option value="preparing">Preparando</option><option value="shipped">Enviado</option><option value="completed">Completado</option><option value="cancelled">Cancelado</option></select><button class="btn" id="orderClear">Limpiar</button></div></div><div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th><th></th></tr></thead><tbody id="orderRows"></tbody></table></div></div></section>
       <section class="view" id="customers">
         <div class="intro"><div><h2>Clientes</h2><p>Quién te compra, cuánto y cuándo. Se arma solo con cada pedido.</p></div></div>
         <div class="stats">
@@ -422,7 +422,7 @@ const ROLE_PERMS={
  catalog:{views:["dashboard","products","categories","learn"],products:"write",remove:false,categories:"write",orders:"none",coupons:"none",sellers:"none"},
  support:{views:["dashboard","products","categories","orders","coupons","leads","learn","customers"],products:"read",remove:false,categories:"read",orders:"read",coupons:"read",sellers:"none"},
  auditor:{views:["dashboard","products","categories","orders","coupons","sellers","leads","users","learn","customers"],products:"read",remove:false,categories:"read",orders:"read",coupons:"read",users:"read",sellers:"read"},
- seller:{views:["dashboard","products","categories","orders","coupons","leads","learn","customers"],products:"write",remove:false,categories:"write",orders:"write",coupons:"read",sellers:"none"}
+ seller:{views:["orders","leads"],products:"none",remove:false,categories:"none",orders:"write",coupons:"none",sellers:"none"}
 };
 const ALL_PERMS=ROLE_PERMS.owner;
 let perms=ALL_PERMS;
@@ -431,11 +431,13 @@ function applyPermissions(){
  perms=ROLE_PERMS[currentRole]||ALL_PERMS;
  document.querySelectorAll(".nav button[data-view]").forEach(b=>b.hidden=!perms.views.includes(b.dataset.view));
  const activeView=document.querySelector(".view.active")?.id;
- if(activeView&&!perms.views.includes(activeView))showView("dashboard");
+ if(activeView&&!perms.views.includes(activeView))showView(perms.views[0]||"dashboard");
  document.querySelectorAll("[data-new]").forEach(b=>b.hidden=!canWrite("products"));
  document.getElementById("newCategory").hidden=!canWrite("categories");
  document.getElementById("newCoupon").hidden=!canWrite("coupons");
  document.getElementById("newSeller").hidden=!canWrite("sellers");
+ document.getElementById("ordersTitle").textContent=currentRole==="seller"?"Tus ventas":"Pedidos y ventas";
+ document.getElementById("ordersDesc").textContent=currentRole==="seller"?"Los pedidos que entraron por tu link.":"Seguimiento operativo de cada compra.";
  render();renderCoupons();renderOrders();renderUsers();renderTutorials();renderCustomers();renderSellers();renderLeads();
 }
 const money=n=>"$"+Number(n||0).toLocaleString("es-AR");
