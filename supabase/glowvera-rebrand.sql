@@ -23,7 +23,7 @@ update public.site_texts
 -- Banner del inicio
 -- La portada ya muestra el logo en grande: el título pasa a ser el lema.
 update public.hero_banners
-   set title = 'Lo verdadero,', title_alt = 'bien hecho.', kicker = null,
+   set title = 'Lo verdadero,', title_alt = 'bien hecho.', kicker = '',
        cta_label = 'Ver el catálogo', updated_at = now()
  where title = 'BIENESTAR RURAL 360';
 
