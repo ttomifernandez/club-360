@@ -1661,18 +1661,21 @@
             min-height: min(88vh, 780px); background: var(--ink);
             justify-content: flex-start; padding: 9.5rem clamp(1.25rem, 5vw, 5rem) 5.5rem;
         }
+        /* Sin WebGL queda el logo quieto en su lugar; con WebGL lo reemplaza el sello. */
         .hero::before {
-            inset: 0 0 0 auto; width: 58%; opacity: 1;
-            background: url('images/glowvera-campo.webp') center / cover;
-            -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%);
-            mask-image: linear-gradient(90deg, transparent 0, #000 42%);
-            animation: plate-in 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+            inset: 0; opacity: 1;
+            background: url('images/glowvera-logo.webp') no-repeat right clamp(1.25rem, 9vw, 10rem) center / min(34%, 460px) auto;
         }
-        .hero::after { background: linear-gradient(180deg, rgba(20, 22, 15, 0.6) 0, transparent 24%, transparent 66%, var(--ink) 100%); }
-        @keyframes plate-in { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+        .hero.has-gl::before { display: none; }
+        .hero::after { background: linear-gradient(180deg, rgba(20, 22, 15, 0.55) 0, transparent 22%, transparent 78%, var(--ink) 100%); }
+        .hero-seal {
+            position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
+            pointer-events: none; opacity: 0; transition: opacity 0.9s ease;
+        }
+        .hero.has-gl .hero-seal { opacity: 1; }
         .hero-slides { max-width: 1280px; margin: 0 auto; }
         .hero-slide { justify-content: flex-start; }
-        .hero-content { text-align: left; max-width: 640px; }
+        .hero-content { text-align: left; max-width: min(640px, 54%); }
         .hero-badge { background: none; border: 0; padding: 0; margin-bottom: 1.4rem; gap: 0.8rem; }
         .hero-badge-dot { width: 36px; height: 1px; border-radius: 0; background: var(--gold); animation: none; }
         .hero-badge span { color: var(--gold); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.24em; }
@@ -1689,10 +1692,6 @@
         .hero-dots { left: clamp(1.25rem, 5vw, 5rem); transform: none; }
         .hero-dots button { height: 2px; }
         .hero-dots button.on { background: var(--gold); }
-        .hero-note {
-            position: absolute; right: clamp(1.25rem, 5vw, 5rem); bottom: 1.5rem; z-index: 3;
-            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(243, 236, 221, 0.7);
-        }
 
         /* --- Índice de líneas --- */
         .lines { background: var(--ink); border-top: 1px solid var(--rule-dark); border-bottom: 1px solid var(--rule-dark); padding: 0 clamp(1.25rem, 5vw, 5rem); }
@@ -1815,16 +1814,9 @@
         }
 
         @media (max-width: 768px) {
-            .hero { min-height: 0; padding: calc(4.6rem + 58vw) 1.25rem 4rem; }
-            .hero::before {
-                inset: 4.4rem 0 auto 0; width: 100%; height: 62vw;
-                background-image: url('images/glowvera-campo-800.webp');
-                -webkit-mask-image: linear-gradient(180deg, #000 0, #000 62%, transparent 100%);
-                mask-image: linear-gradient(180deg, #000 0, #000 62%, transparent 100%);
-                animation-name: plate-down;
-            }
-            .hero::after { background: none; }
-            .hero-note { top: calc(4.4rem + 62vw - 2.4rem); right: 1.25rem; bottom: auto; }
+            .hero { min-height: 0; padding: calc(4.6rem + 52vw) 1.25rem 4rem; }
+            .hero::before { inset: 4.4rem 0 auto 0; height: 52vw; background-position: center; background-size: 72% auto; }
+            .hero-content { max-width: none; }
             .lines-inner { grid-template-columns: 1fr; }
             .line { border-right: 1px solid var(--rule-dark); padding: 1.35rem 1.25rem 1.45rem; }
             .line + .line { border-top: 1px solid var(--rule-dark); }
@@ -1838,7 +1830,6 @@
             .about-inner > .section-header, .about-inner > .faq-title, .about-inner > .faq-list { grid-column: 1; }
             .footer-bar { font-size: 0.75rem; }
         }
-        @keyframes plate-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
@@ -1929,6 +1920,7 @@
 
     <!-- HERO -->
     <header class="hero" id="inicio">
+        <canvas class="hero-seal" id="heroSeal" aria-hidden="true"></canvas>
         <div class="hero-slides" id="heroSlides">
             <article class="hero-slide is-active">
                 <div class="hero-content">
@@ -1948,7 +1940,6 @@
         <button class="hero-arrow prev" id="heroPrev" aria-label="Anterior" hidden><span class="material-symbols-outlined">chevron_left</span></button>
         <button class="hero-arrow next" id="heroNext" aria-label="Siguiente" hidden><span class="material-symbols-outlined">chevron_right</span></button>
         <div class="hero-dots" id="heroDots" role="tablist" aria-label="Banners" hidden></div>
-        <p class="hero-note">Imagen ilustrativa</p>
     </header>
 
     <!-- LÍNEAS -->
@@ -2986,6 +2977,214 @@
                 setTimeout(() => { boot.hidden = true; }, 400);
             });
         })();
+    </script>
+    <script>
+    /* Sello GlowVera: el logo estampado en dorado sobre cuero, iluminado por
+       una luz que sigue al puntero. Un solo rectángulo y un fragment shader;
+       sin librerías. Si no hay WebGL queda el logo fijo de la portada. */
+    (function () {
+        const hero = document.getElementById("inicio");
+        const canvas = document.getElementById("heroSeal");
+        if (!hero || !canvas) return;
+        const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+        if (!gl) return;
+
+        const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+        const FRAG = `
+precision highp float;
+uniform vec2 uRes;      // tamaño del lienzo en px reales
+uniform float uPx;      // px reales por px CSS
+uniform vec3 uLight;    // posición de la luz en px CSS (y hacia arriba) y altura
+uniform vec4 uSeal;     // centro (x, y) y tamaño (ancho, alto) del sello en px CSS
+uniform float uIn;      // 0 → 1 al encenderse
+uniform float uSide;    // 1 en escritorio: apaga el cuero detrás del texto
+uniform sampler2D uTex;
+
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p){
+    vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+    return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + 1.), f.x), f.y);
+}
+float fbm(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 4; i++) { s += a * noise(p); p = p * 2.03 + 17.; a *= .5; } return s; }
+// Distancia al punto más cercano y al segundo: la diferencia marca los surcos.
+vec2 cells(vec2 p){
+    vec2 i = floor(p), f = fract(p); float a = 9., b = 9.;
+    for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+        vec2 g = vec2(float(x), float(y));
+        vec2 o = vec2(hash(i + g), hash(i + g + 31.7));
+        vec2 r = g + o - f; float d = dot(r, r);
+        if (d < a) { b = a; a = d; } else if (d < b) { b = d; }
+    }
+    return sqrt(vec2(a, b));
+}
+// Altura del grano del cuero en un punto (px CSS).
+float grain(vec2 p){
+    vec2 q = p + 9. * vec2(fbm(p * .011), fbm(p * .011 + 40.));
+    vec2 c = cells(q * .105);
+    float crease = smoothstep(0., .34, c.y - c.x);          // 0 en el surco
+    float dome = 1. - c.x * c.x * .55;
+    return crease * dome * .62 + fbm(q * .42) * .16 + fbm(p * .0045) * 1.4;
+}
+vec3 seal(vec2 p){
+    vec2 u = (p - uSeal.xy) / uSeal.zw + .5;
+    if (u.x < 0. || u.x > 1. || u.y < 0. || u.y > 1.) return vec3(0.);
+    return texture2D(uTex, vec2(u.x, 1. - u.y)).rgb;
+}
+void main(){
+    vec2 p = gl_FragCoord.xy / uPx;
+    float e = 1.1;
+    float g0 = grain(p), gx = grain(p + vec2(e, 0.)), gy = grain(p + vec2(0., e));
+    vec2 dG = vec2(gx - g0, gy - g0) / e;
+
+    vec3 s0 = seal(p);
+    float t = uSeal.z / 1024. * 1.6;
+    float sx = seal(p + vec2(t, 0.)).g - seal(p - vec2(t, 0.)).g;
+    float sy = seal(p + vec2(0., t)).g - seal(p - vec2(0., t)).g;
+    vec2 dS = vec2(sx, sy) / (2. * t);
+    float m = s0.r;
+
+    // El foil aplasta el grano y queda hundido respecto del cuero.
+    vec2 grad = dG * mix(2.6, .55, m) - dS * 5.5;
+    vec3 N = normalize(vec3(-grad, 1.));
+
+    vec3 toL = vec3(uLight.xy - p, uLight.z);
+    float dist = length(toL);
+    vec3 L = toL / dist;
+    vec3 H = normalize(L + vec3(0., 0., 1.));
+    float R = uLight.z * 2.1;
+    float att = 1. / (1. + pow(dist / R, 2.4) * 6.);
+    att *= uIn;
+    float nl = max(dot(N, L), 0.);
+    float nh = max(dot(N, H), 0.);
+
+    // Cuero: tinta oliva, casi negra fuera de la luz.
+    vec3 hide = vec3(.046, .050, .028) * (.78 + .44 * fbm(p * .02 + 7.));
+    float pit = smoothstep(.0, .5, g0 - fbm(p * .0045) * 1.4);
+    hide *= mix(.62, 1., pit);
+    vec3 col = hide * (.085 + 1.9 * att * nl) + vec3(.9, .82, .62) * pow(nh, 26.) * .05 * att * pit;
+
+    // Sombra del hundido alrededor del sello.
+    col *= 1. - .5 * clamp(s0.b - m, 0., 1.);
+
+    // Dorado: metal, casi todo reflejo. Lejos de la luz queda oro viejo.
+    vec3 gold = vec3(.80, .56, .22);
+    vec3 foil = gold * (.085 + att * (.5 * nl + .55 * pow(nh, 9.))) + vec3(1., .9, .66) * pow(nh, 64.) * 1.5 * att;
+    foil *= .86 + .28 * noise(p * .9);
+    col = mix(col, foil, m * mix(.0, 1., smoothstep(0., .35, uIn)));
+
+    // Detrás del texto el cuero se apaga para que se lea.
+    col *= mix(1., mix(.34, 1., smoothstep(.16, .62, gl_FragCoord.x / uRes.x)), uSide);
+
+    col = pow(col, vec3(1. / 2.2));
+    col += (hash(gl_FragCoord.xy) - .5) / 255.;
+    gl_FragColor = vec4(col, 1.);
+}`;
+
+        function compile(type, src) {
+            const sh = gl.createShader(type);
+            gl.shaderSource(sh, src); gl.compileShader(sh);
+            if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { console.warn("sello:", gl.getShaderInfoLog(sh)); return null; }
+            return sh;
+        }
+        const vs = compile(gl.VERTEX_SHADER, VERT), fs = compile(gl.FRAGMENT_SHADER, FRAG);
+        if (!vs || !fs) return;
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+        gl.useProgram(prog);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, "p");
+        gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        const U = {};
+        ["uRes", "uPx", "uLight", "uSeal", "uIn", "uSide", "uTex"].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const RATIO = 434 / 1024;                 // proporción del mapa del sello
+        let W = 0, H = 0, px = 1, sealBox = [0, 0, 1, 1], side = 1;
+        let ready = false, visible = true, raf = 0, last = 0, born = 0;
+        const light = { x: 0, y: 0, vx: 0, vy: 0 }, target = { x: 0, y: 0 };
+        let pointerAt = 0;                         // última vez que se movió el puntero
+
+        function layout() {
+            const r = hero.getBoundingClientRect();
+            W = r.width; H = r.height;
+            // Tope de píxeles: el shader es caro y la portada no necesita más.
+            px = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1.7e6 / (W * H)));
+            canvas.width = Math.round(W * px); canvas.height = Math.round(H * px);
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            if (W > 768) {
+                const w = Math.min(Math.min(W, 1280) * 0.36, 540);
+                sealBox = [W / 2 + Math.min(W, 1280) * 0.26, H * 0.5 - 6, w, w * RATIO];
+                side = 1;
+            } else {
+                const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+                const w = W * 0.74;
+                sealBox = [W / 2, H - (4.4 * rem + W * 0.27), w, w * RATIO];
+                side = 0;
+            }
+            if (!pointerAt) { const h = home(0); light.x = target.x = h[0]; light.y = target.y = h[1]; }
+        }
+        // Posición de reposo: la luz ronda el sello, despacio.
+        function home(t) {
+            const a = t * 0.00021;
+            return [sealBox[0] + Math.cos(a) * sealBox[2] * 0.30 - sealBox[2] * 0.06,
+                    sealBox[1] + Math.sin(a * 1.31) * sealBox[3] * 0.34 + sealBox[3] * 0.12];
+        }
+        function draw(now) {
+            raf = 0;
+            if (!ready || !visible) return;
+            const dt = Math.min((now - last) / 1000 || 0.016, 0.05); last = now;
+            if (!still) {
+                if (now - pointerAt > 2600) { const h = home(now); target.x = h[0]; target.y = h[1]; }
+                // Resorte apenas subamortiguado: la luz llega con algo de peso.
+                const k = 46, c = 12.5;
+                light.vx += ((target.x - light.x) * k - light.vx * c) * dt;
+                light.vy += ((target.y - light.y) * k - light.vy * c) * dt;
+                light.x += light.vx * dt; light.y += light.vy * dt;
+            }
+            const tIn = still ? 1 : Math.min((now - born) / 1700, 1);
+            const eased = 1 - Math.pow(1 - tIn, 3);
+            gl.uniform2f(U.uRes, canvas.width, canvas.height);
+            gl.uniform1f(U.uPx, px);
+            gl.uniform3f(U.uLight, light.x, light.y, sealBox[2] * 0.42);
+            gl.uniform4f(U.uSeal, sealBox[0], sealBox[1], sealBox[2], sealBox[3]);
+            gl.uniform1f(U.uIn, eased);
+            gl.uniform1f(U.uSide, side);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            if (!still) raf = requestAnimationFrame(draw);
+        }
+        function kick() { if (!raf && ready && visible) { last = performance.now(); raf = requestAnimationFrame(draw); } }
+
+        const img = new Image();
+        img.onload = () => {
+            const tex = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, tex);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+            gl.uniform1i(U.uTex, 0);
+            layout();
+            ready = true; born = performance.now();
+            hero.classList.add("has-gl");
+            kick();
+        };
+        img.src = "images/glowvera-sello.webp";
+
+        new ResizeObserver(() => { if (ready) { layout(); kick(); } }).observe(hero);
+        new IntersectionObserver(es => { visible = es[0].isIntersecting; kick(); }).observe(hero);
+        document.addEventListener("visibilitychange", () => { visible = !document.hidden; kick(); });
+        if (!still) {
+            hero.addEventListener("pointermove", e => {
+                const r = hero.getBoundingClientRect();
+                target.x = e.clientX - r.left; target.y = r.height - (e.clientY - r.top);
+                pointerAt = performance.now();
+            }, { passive: true });
+        }
+        canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); ready = false; hero.classList.remove("has-gl"); });
+    })();
     </script>
 </body>
 
