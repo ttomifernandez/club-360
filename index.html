@@ -3116,7 +3116,7 @@ void main(){
     // El foil aplasta el grano y queda hundido respecto del cuero.
     // Detrás del texto el grano se aplana para que se lea.
     float calm = mix(1., mix(.42, 1., smoothstep(.2, .6, gl_FragCoord.x / uRes.x)), uSide);
-    vec2 grad = dG * mix(2.4 * calm, .9, m) - dS * 5.;
+    vec2 grad = dG * mix(1.35 * calm, .7, m) - dS * 8.;
     vec3 N = normalize(vec3(-grad, 1.));
 
     vec3 toL = vec3(uLight.xy - p, uLight.z);
@@ -3131,13 +3131,13 @@ void main(){
 
     // Cuero natural, claro. La luz sólo lo entibia: nunca queda oscuro.
     vec3 hide = vec3(.66, .50, .31) * (.9 + .2 * fbm(p * .02 + 7.));
-    float pit = smoothstep(.1, .62, g0 - fbm(p * .0045) * 1.4);
-    hide *= mix(.84, 1., pit);
+    float pit = smoothstep(.2, .5, g0 - fbm(p * .0045) * 1.4);
+    hide *= mix(.8, 1., mix(1., pit, calm));
     vec3 col = hide * (.86 + .42 * att * nl) + vec3(1., .95, .84) * pow(nh, 30.) * .09 * att * pit;
 
     // Marca a fuego: el cuero quemado alrededor y el hierro hundido adentro.
     float halo = clamp(s0.b * 1.25 - m, 0., 1.) * smoothstep(0., .5, uIn);
-    col = mix(col, col * vec3(.52, .36, .24), halo * .75);
+    col = mix(col, col * vec3(.5, .34, .22), halo * .9);
     vec3 burnt = vec3(.060, .034, .018) * (.75 + .25 * noise(p * .7));
     vec3 brand = burnt * (.8 + 1.1 * att * nl) + vec3(1., .86, .7) * pow(nh, 46.) * .16 * att;
     brand += vec3(.20, .11, .05) * att * smoothstep(.05, .5, length(dS) * uSeal.z * .02) * max(dot(normalize(dS + 1e-5), L.xy), 0.);
