@@ -3020,10 +3020,12 @@ vec2 cells(vec2 p){
 // Altura del grano del cuero en un punto (px CSS).
 float grain(vec2 p){
     vec2 q = p + 9. * vec2(fbm(p * .011), fbm(p * .011 + 40.));
-    vec2 c = cells(q * .105);
-    float crease = smoothstep(0., .34, c.y - c.x);          // 0 en el surco
-    float dome = 1. - c.x * c.x * .55;
-    return crease * dome * .62 + fbm(q * .42) * .16 + fbm(p * .0045) * 1.4;
+    vec2 c = cells(q * .15);
+    float crease = smoothstep(0., .52, c.y - c.x);          // 0 en el surco
+    float dome = 1. - c.x * c.x * .6;
+    // Arrugas largas y suaves que cruzan el grano, como en una pieza curtida.
+    float fold = fbm(vec2(p.x * .009 + p.y * .004, p.y * .034 - p.x * .006));
+    return crease * dome * .4 + fbm(q * .5) * .13 + fold * .5 + fbm(p * .0045) * 1.4;
 }
 vec3 seal(vec2 p){
     vec2 u = (p - uSeal.xy) / uSeal.zw + .5;
@@ -3044,7 +3046,7 @@ void main(){
     float m = s0.r;
 
     // El foil aplasta el grano y queda hundido respecto del cuero.
-    vec2 grad = dG * mix(2.6, .55, m) - dS * 5.5;
+    vec2 grad = dG * mix(2.9, .22, m) - dS * 6.;
     vec3 N = normalize(vec3(-grad, 1.));
 
     vec3 toL = vec3(uLight.xy - p, uLight.z);
@@ -3059,17 +3061,18 @@ void main(){
 
     // Cuero: tinta oliva, casi negra fuera de la luz.
     vec3 hide = vec3(.046, .050, .028) * (.78 + .44 * fbm(p * .02 + 7.));
-    float pit = smoothstep(.0, .5, g0 - fbm(p * .0045) * 1.4);
-    hide *= mix(.62, 1., pit);
-    vec3 col = hide * (.085 + 1.9 * att * nl) + vec3(.9, .82, .62) * pow(nh, 26.) * .05 * att * pit;
+    float pit = smoothstep(.1, .62, g0 - fbm(p * .0045) * 1.4);
+    hide *= mix(.8, 1., pit);
+    vec3 col = hide * (.085 + 1.9 * att * nl) + vec3(.95, .84, .62) * pow(nh, 30.) * .07 * att * pit;
 
     // Sombra del hundido alrededor del sello.
     col *= 1. - .5 * clamp(s0.b - m, 0., 1.);
 
     // Dorado: metal, casi todo reflejo. Lejos de la luz queda oro viejo.
     vec3 gold = vec3(.80, .56, .22);
-    vec3 foil = gold * (.085 + att * (.5 * nl + .55 * pow(nh, 9.))) + vec3(1., .9, .66) * pow(nh, 64.) * 1.5 * att;
-    foil *= .86 + .28 * noise(p * .9);
+    vec3 foil = gold * (.13 + att * (.55 * nl + .8 * pow(nh, 7.))) + vec3(1., .9, .66) * pow(nh, 90.) * 1.7 * att;
+    // Borde biselado: el canto del estampado toma un filo de luz propio.
+    foil += gold * .5 * att * smoothstep(.05, .5, length(dS) * uSeal.z * .02) * max(dot(normalize(dS + 1e-5), L.xy), 0.);
     col = mix(col, foil, m * mix(.0, 1., smoothstep(0., .35, uIn)));
 
     // Detrás del texto el cuero se apaga para que se lea.
@@ -3114,7 +3117,7 @@ void main(){
             canvas.width = Math.round(W * px); canvas.height = Math.round(H * px);
             gl.viewport(0, 0, canvas.width, canvas.height);
             if (W > 768) {
-                const w = Math.min(Math.min(W, 1280) * 0.36, 540);
+                const w = Math.min(Math.min(W, 1280) * 0.4, 580);
                 sealBox = [W / 2 + Math.min(W, 1280) * 0.26, H * 0.5 - 6, w, w * RATIO];
                 side = 1;
             } else {
