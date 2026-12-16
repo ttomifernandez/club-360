@@ -70,7 +70,7 @@
             --slate-100: #ebe2cf;
             --slate-200: #d9cdb2;
             --slate-300: #a89d85;
-            --slate-400: #6c6452;
+            --slate-400: #5f5847;
             --slate-500: #5a5343;
             --slate-600: #454032;
             --slate-700: #2e2b21;
@@ -1691,7 +1691,7 @@
         .hero-dots button.on { background: var(--gold); }
         .hero-note {
             position: absolute; right: clamp(1.25rem, 5vw, 5rem); bottom: 1.5rem; z-index: 3;
-            font-size: 0.66rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(243, 236, 221, 0.62);
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(243, 236, 221, 0.7);
         }
 
         /* --- Índice de líneas --- */
@@ -1707,14 +1707,23 @@
         a.line:hover .line-name { color: var(--gold); }
         .line-items { font-size: 0.9rem; color: rgba(243, 236, 221, 0.72); line-height: 1.45; }
         .line.is-soon .line-name { color: rgba(243, 236, 221, 0.55); }
-        .line.is-soon .line-items { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+        .line.is-soon .line-items { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
 
         /* --- Catálogo: planilla reglada --- */
         .catalog { background: var(--paper); padding: 6.5rem clamp(1.25rem, 5vw, 5rem) 6rem; }
         .section-header { text-align: left; margin-bottom: 2.75rem; }
         .section-header h2 { font-size: clamp(2.1rem, 4.6vw, 3.7rem); line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); max-width: 18ch; text-wrap: balance; }
         .section-header p { margin: 0; color: var(--text-soft); max-width: 58ch; line-height: 1.65; }
-        .filters { justify-content: flex-start; gap: 0 2rem; border-bottom: 1px solid var(--ink); margin-bottom: 0; }
+        /* Las categorías van en una sola línea que se desliza: nunca se apilan. */
+        .filters {
+            justify-content: flex-start; gap: 0 2rem; border-bottom: 1px solid var(--ink); margin-bottom: 0;
+            flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+            -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+        }
+        .filters::-webkit-scrollbar { display: none; }
+        .filters .filter-btn { flex: 0 0 auto; white-space: nowrap; margin-bottom: 0; }
+        .filters .filter-btn:last-child { margin-right: 3rem; }
         .filter-btn {
             background: none; border: 0; border-bottom: 3px solid transparent; padding: 0.95rem 0 0.8rem; margin-bottom: -1px;
             color: var(--text-soft); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.18em;
@@ -1775,7 +1784,7 @@
         .about-inner { max-width: 1280px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 5rem; align-items: start; }
         .about-plate { grid-column: 1; grid-row: 1 / span 3; margin: 0; position: sticky; top: 6rem; }
         .about-plate img { width: 100%; height: auto; display: block; }
-        .about-plate figcaption { margin-top: 0.65rem; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-soft); }
+        .about-plate figcaption { margin-top: 0.65rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-soft); }
         .about-inner > .section-header, .about-inner > .faq-title, .about-inner > .faq-list { grid-column: 2; }
         .about-inner > .section-header h2 { max-width: 16ch; }
         .faq-title { font-size: 1.6rem; letter-spacing: 0; margin: 1.5rem 0 1rem; }
@@ -1790,8 +1799,8 @@
         .footer-top { max-width: 1280px; margin: 0 auto 3.5rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.1rem; }
         .footer-top img { width: 210px; height: auto; }
         .footer-lema { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.1rem); color: var(--paper); line-height: 1.15; }
-        .footer-eco { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
-        .footer-bar { max-width: 1280px; border-top: 1px solid var(--rule-dark); padding-top: 1.5rem; color: rgba(243, 236, 221, 0.72); font-size: 0.68rem; letter-spacing: 0.18em; }
+        .footer-eco { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+        .footer-bar { max-width: 1280px; border-top: 1px solid var(--rule-dark); padding-top: 1.5rem; color: rgba(243, 236, 221, 0.72); font-size: 0.72rem; letter-spacing: 0.18em; }
         .footer-links a { color: rgba(243, 236, 221, 0.72); }
         .footer-links a:hover { color: var(--gold); }
         .footer-location .material-symbols-outlined { color: var(--gold); }
@@ -1815,7 +1824,7 @@
                 animation-name: plate-down;
             }
             .hero::after { background: none; }
-            .hero-note { top: calc(4.4rem + 0.75rem); right: 1.25rem; bottom: auto; }
+            .hero-note { top: calc(4.4rem + 62vw - 2.4rem); right: 1.25rem; bottom: auto; }
             .lines-inner { grid-template-columns: 1fr; }
             .line { border-right: 1px solid var(--rule-dark); padding: 1.35rem 1.25rem 1.45rem; }
             .line + .line { border-top: 1px solid var(--rule-dark); }
