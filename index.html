@@ -7,7 +7,7 @@
     <title>Mates, cuchillos criollos y cuero artesanal | GlowVera</title>
     <meta name="description"
         content="Mates artesanales, cuchillería criolla y artículos de cuero premium hechos a mano en Córdoba, Argentina. Comprá online con Mercado Pago o por WhatsApp. Envíos a todo el país.">
-    <meta name="theme-color" content="#14160f">
+    <meta name="theme-color" content="#f3ecdd">
     <link rel="canonical" href="https://club-360-eight.vercel.app/">
 
     <!-- Vista previa al compartir (WhatsApp, Instagram, Facebook, X) -->
@@ -1851,6 +1851,52 @@
             .wa-float { width: 52px; height: 52px; right: 16px; bottom: 16px; }
         }
 
+
+        /* ===== GLOWVERA · CLARO: cuero natural y papel; lo oscuro queda sólo en el pie ===== */
+        html { scrollbar-color: var(--gold-deep) var(--paper-2); }
+        .navbar, .navbar.scrolled { background: var(--paper); border-bottom: 1px solid var(--rule); }
+        .nav-links a, .nav-cart, .menu-btn { color: var(--ink); }
+        .nav-links a:hover, .nav-cart:hover { color: var(--gold-deep); }
+        .nav-cta { color: var(--ink) !important; border-color: var(--ink); }
+        .nav-cta:hover { background: var(--ink) !important; border-color: var(--ink); color: var(--paper) !important; }
+        .cart-count { background: var(--ink); color: var(--paper); }
+        .mobile-menu { background: var(--paper); border-bottom: 1px solid var(--rule); }
+        .mobile-menu a { color: var(--ink); border-bottom: 1px solid var(--rule); }
+        .mobile-menu .nav-cta { border: 1px solid var(--ink); }
+
+        .hero { background: #d2b991; }
+        .hero::before { background-image: url('images/glowvera-logo-bronce.webp'); }
+        .hero::after { background: none; }
+        .hero h1 { color: var(--ink); }
+        .hero h1 .highlight { color: #5a3f10; }
+        .hero-sub { color: rgba(20, 22, 15, 0.86); }
+        .hero-badge span { color: #5a3f10; }
+        .hero-badge-dot { background: #5a3f10; }
+        .hero .hero-cta { background: var(--ink); color: var(--paper); }
+        .hero .hero-cta:hover { background: var(--olive); }
+        .hero-arrow { background: rgba(243, 236, 221, 0.7); border-color: var(--rule); color: var(--ink); }
+        .hero-arrow:hover { background: var(--paper); border-color: var(--ink); }
+        .hero-dots button { background: rgba(20, 22, 15, 0.3); }
+        .hero-dots button.on { background: var(--ink); }
+
+        .lines { background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+        .line, .line:last-child, .line:nth-child(2) { border-color: var(--rule); }
+        a.line:hover { background: var(--paper-2); }
+        .line-name { color: var(--ink); }
+        a.line:hover .line-name { color: var(--gold-deep); }
+        .line-items { color: var(--text-soft); }
+        .line.is-soon .line-name { color: rgba(20, 22, 15, 0.5); }
+        .line.is-soon .line-items { color: var(--gold-deep); }
+
+        .gifts { background: var(--card); color: var(--ink); border-top: 1px solid var(--rule); }
+        .gifts p { color: var(--text-soft); }
+        .gifts .hero-cta { background: var(--ink); color: var(--paper); }
+        .gifts .hero-cta:hover { background: var(--olive); }
+
+        /* Fotos de pieza cuadradas: aguantan mejor fotos verticales y apaisadas mezcladas. */
+        .product-img { aspect-ratio: 1 / 1; background: var(--card); }
+        @media (max-width: 1024px) { .line + .line, .line:nth-child(n + 3) { border-color: var(--rule); } }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.001ms !important;
@@ -1914,7 +1960,7 @@
     <nav class="navbar" id="navbar">
         <div class="navbar-inner">
             <a href="#inicio" class="nav-logo" aria-label="GlowVera Premium - Inicio">
-                <img class="nav-logo-full" src="images/glowvera-logo.webp" alt="GlowVera Premium" width="480" height="197">
+                <img class="nav-logo-full" src="images/glowvera-logo-bronce.webp" alt="GlowVera Premium" width="480" height="197">
             </a>
             <div class="nav-links">
                 <a href="#inicio">Inicio</a>
@@ -3068,7 +3114,9 @@ void main(){
     float m = s0.r;
 
     // El foil aplasta el grano y queda hundido respecto del cuero.
-    vec2 grad = dG * mix(2.9, .22, m) - dS * 6.;
+    // Detrás del texto el grano se aplana para que se lea.
+    float calm = mix(1., mix(.42, 1., smoothstep(.2, .6, gl_FragCoord.x / uRes.x)), uSide);
+    vec2 grad = dG * mix(2.4 * calm, .9, m) - dS * 5.;
     vec3 N = normalize(vec3(-grad, 1.));
 
     vec3 toL = vec3(uLight.xy - p, uLight.z);
@@ -3081,24 +3129,19 @@ void main(){
     float nl = max(dot(N, L), 0.);
     float nh = max(dot(N, H), 0.);
 
-    // Cuero: tinta oliva, casi negra fuera de la luz.
-    vec3 hide = vec3(.046, .050, .028) * (.78 + .44 * fbm(p * .02 + 7.));
+    // Cuero natural, claro. La luz sólo lo entibia: nunca queda oscuro.
+    vec3 hide = vec3(.66, .50, .31) * (.9 + .2 * fbm(p * .02 + 7.));
     float pit = smoothstep(.1, .62, g0 - fbm(p * .0045) * 1.4);
-    hide *= mix(.8, 1., pit);
-    vec3 col = hide * (.085 + 1.9 * att * nl) + vec3(.95, .84, .62) * pow(nh, 30.) * .07 * att * pit;
+    hide *= mix(.84, 1., pit);
+    vec3 col = hide * (.86 + .42 * att * nl) + vec3(1., .95, .84) * pow(nh, 30.) * .09 * att * pit;
 
-    // Sombra del hundido alrededor del sello.
-    col *= 1. - .5 * clamp(s0.b - m, 0., 1.);
-
-    // Dorado: metal, casi todo reflejo. Lejos de la luz queda oro viejo.
-    vec3 gold = vec3(.80, .56, .22);
-    vec3 foil = gold * (.13 + att * (.55 * nl + .8 * pow(nh, 7.))) + vec3(1., .9, .66) * pow(nh, 90.) * 1.7 * att;
-    // Borde biselado: el canto del estampado toma un filo de luz propio.
-    foil += gold * .5 * att * smoothstep(.05, .5, length(dS) * uSeal.z * .02) * max(dot(normalize(dS + 1e-5), L.xy), 0.);
-    col = mix(col, foil, m * mix(.0, 1., smoothstep(0., .35, uIn)));
-
-    // Detrás del texto el cuero se apaga para que se lea.
-    col *= mix(1., mix(.34, 1., smoothstep(.16, .62, gl_FragCoord.x / uRes.x)), uSide);
+    // Marca a fuego: el cuero quemado alrededor y el hierro hundido adentro.
+    float halo = clamp(s0.b * 1.25 - m, 0., 1.) * smoothstep(0., .5, uIn);
+    col = mix(col, col * vec3(.52, .36, .24), halo * .75);
+    vec3 burnt = vec3(.060, .034, .018) * (.75 + .25 * noise(p * .7));
+    vec3 brand = burnt * (.8 + 1.1 * att * nl) + vec3(1., .86, .7) * pow(nh, 46.) * .16 * att;
+    brand += vec3(.20, .11, .05) * att * smoothstep(.05, .5, length(dS) * uSeal.z * .02) * max(dot(normalize(dS + 1e-5), L.xy), 0.);
+    col = mix(col, brand, m * smoothstep(0., .45, uIn));
 
     col = pow(col, vec3(1. / 2.2));
     col += (hash(gl_FragCoord.xy) - .5) / 255.;
