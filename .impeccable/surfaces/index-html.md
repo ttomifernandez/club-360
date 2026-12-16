@@ -21,7 +21,7 @@ OWN-WORLD: tinta negro-oliva y papel crema en campos enteros; dorado como única
 
 STORY: entiende que es una marca de campo cuidada, cree en el origen, pide una pieza o cotiza regalos.
 
-FIRST VIEWPORT: campo oscuro a sangre con la foto de mate y termo del cliente a la derecha; a la izquierda el lema en serif enorme, las cuatro líneas como índice reglado y el botón "Ver el catálogo".
+FIRST VIEWPORT: campo oscuro a sangre de cuero oliva renderizado en WebGL, con el logo GlowVera estampado en dorado a la derecha y una luz que sigue al puntero (único momento autoral de movimiento); a la izquierda el lema en serif enorme y el botón "Ver el catálogo" en papel; debajo, las cuatro líneas como índice reglado. Sin WebGL queda el logo fijo.
 
 FORM: catálogo de remate, candidato 4 de 7, seed a2948019.
 
