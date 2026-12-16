@@ -21,8 +21,10 @@ update public.site_texts
  where value ilike '%bienestar rural%';
 
 -- Banner del inicio
+-- La portada ya muestra el logo en grande: el título pasa a ser el lema.
 update public.hero_banners
-   set title = 'GLOWVERA', updated_at = now()
+   set title = 'Lo verdadero,', title_alt = 'bien hecho.', kicker = null,
+       cta_label = 'Ver el catálogo', updated_at = now()
  where title = 'BIENESTAR RURAL 360';
 
 -- Control: no debería devolver filas

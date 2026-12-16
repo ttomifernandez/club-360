@@ -1640,15 +1640,15 @@
         /* --- Barra --- */
         .navbar, .navbar.scrolled { padding: 0; background: var(--ink); border-bottom: 1px solid var(--rule-dark); transition: none; }
         .navbar-inner, .navbar.scrolled .navbar-inner {
-            max-width: 1280px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+            max-width: calc(1280px + 2 * clamp(1.25rem, 5vw, 5rem)); background: none; -webkit-backdrop-filter: none; backdrop-filter: none;
             border: 0; border-radius: 0; box-shadow: none; padding: 0.55rem clamp(1.25rem, 5vw, 5rem);
         }
         .nav-logo-full { height: 52px; }
         .nav-links { gap: 2.25rem; }
         .nav-links a { color: var(--paper); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.18em; }
         .nav-links a:hover { color: var(--gold); }
-        .nav-cta { background: transparent !important; color: var(--gold) !important; border: 1px solid var(--gold); box-shadow: none; padding: 0.6rem 1.2rem; }
-        .nav-cta:hover { background: var(--gold) !important; color: var(--ink) !important; transform: none; }
+        .nav-cta { background: transparent !important; color: var(--paper) !important; border: 1px solid rgba(243, 236, 221, 0.5); box-shadow: none; padding: 0.6rem 1.2rem; }
+        .nav-cta:hover { background: var(--gold) !important; border-color: var(--gold); color: var(--ink) !important; transform: none; }
         .nav-cart, .menu-btn { color: var(--paper); }
         .nav-cart:hover { color: var(--gold); }
         .cart-count { background: var(--gold); color: var(--ink); }
@@ -1658,8 +1658,8 @@
 
         /* --- Portada --- */
         .hero {
-            min-height: min(88vh, 780px); background: var(--ink);
-            justify-content: flex-start; padding: 9.5rem clamp(1.25rem, 5vw, 5rem) 5.5rem;
+            min-height: min(80vh, 700px); background: var(--ink);
+            justify-content: flex-start; padding: 7.5rem clamp(1.25rem, 5vw, 5rem) 3.75rem;
         }
         /* Sin WebGL queda el logo quieto en su lugar; con WebGL lo reemplaza el sello. */
         .hero::before {
@@ -1735,10 +1735,11 @@
         .product-card:hover { transform: none; box-shadow: none; background: var(--card); }
         .product-img { height: auto; aspect-ratio: 4 / 3; background: var(--paper-2); }
         .product-body { padding: 1.4rem 1.5rem 1.6rem; }
-        .product-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.75rem; }
+        .product-meta { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.9rem; }
         .product-meta .product-cat { margin: 0; }
         .product-cat { color: var(--gold-deep); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; }
-        .product-no { font-family: var(--font-display); font-size: 0.95rem; color: var(--text-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .product-no { font-family: var(--font-display); font-size: clamp(2rem, 3.2vw, 2.75rem); line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .product-no small { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--text-soft); margin-right: 0.35em; }
         .product-title { font-size: 1.6rem; line-height: 1.12; color: var(--ink); }
         .product-desc { color: var(--text-soft); }
         .product-footer { border-top: 1px solid var(--rule); padding-top: 1.1rem; align-items: flex-end; }
@@ -1829,6 +1830,25 @@
             .about-plate { position: static; grid-row: auto; margin-bottom: 1rem; }
             .about-inner > .section-header, .about-inner > .faq-title, .about-inner > .faq-list { grid-column: 1; }
             .footer-bar { font-size: 0.75rem; }
+        }
+
+
+        /* --- Ajustes finos: una sola cosa dorada en la portada, nada escondido, tacto --- */
+        .hero .hero-cta { background: var(--paper); color: var(--ink); }
+        .hero .hero-cta:hover { background: var(--gold-soft); }
+        .animate-on-scroll { opacity: 1; transform: none; transition: none; }
+        .wa-float {
+            border-radius: 2px; animation: none; box-shadow: 0 2px 0 rgba(20, 22, 15, 0.35);
+            transition: background-color 0.2s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .wa-float:hover { transform: none; box-shadow: 0 2px 0 rgba(20, 22, 15, 0.35); }
+        .hero-cta, .product-btn, .filter-btn, .nav-cta, .detail-add {
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .hero-cta:active, .product-btn:active, .nav-cta:active, .detail-add:active, .wa-float:active { transform: scale(0.97); }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: clamp(2.9rem, 12.5vw, 4rem); }
+            .wa-float { width: 52px; height: 52px; right: 16px; bottom: 16px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1924,14 +1944,10 @@
         <div class="hero-slides" id="heroSlides">
             <article class="hero-slide is-active">
                 <div class="hero-content">
-                    <div class="hero-badge">
-                        <span class="hero-badge-dot"></span>
-                        <span data-text="hero_badge">GlowVera</span>
-                    </div>
-                    <h1><span data-text="hero_title">ESENCIA RURAL</span> <span class="highlight" data-text="hero_title_alt">CALIDAD PREMIUM</span></h1>
+                    <h1><span data-text="hero_title">Lo verdadero,</span> <span class="highlight" data-text="hero_title_alt">bien hecho.</span></h1>
                     <p class="hero-sub" data-text="hero_subtitle">Mates, accesorios rurales, cuchillería artesanal y artículos de cuero premium. Dos líneas que comparten calidad, identidad de campo y terminaciones excepcionales.</p>
                     <a href="#catalogo" class="hero-cta">
-                        <span data-text="hero_cta">VER BENEFICIOS</span>
+                        <span data-text="hero_cta">Ver el catálogo</span>
                         <span class="material-symbols-outlined">arrow_downward</span>
                     </a>
                 </div>
@@ -1945,15 +1961,15 @@
     <!-- LÍNEAS -->
     <nav class="lines" aria-label="Líneas de GlowVera">
         <div class="lines-inner">
-            <a class="line" href="#catalogo">
+            <a class="line" href="#catalogo" data-line="mate|termo|cuchill">
                 <span class="line-name">Campo &amp; Campo Home</span>
                 <span class="line-items">Mates, termos y cuchillos criollos</span>
             </a>
-            <a class="line" href="#catalogo">
+            <a class="line" href="#catalogo" data-line="bolso|cuero|billetera|cint">
                 <span class="line-name">Leather</span>
                 <span class="line-items">Bolsos, billeteras y cintos de cuero</span>
             </a>
-            <a class="line" href="#catalogo">
+            <a class="line" href="#catalogo" data-line="aliment|miel|gourmet">
                 <span class="line-name">Gourmet</span>
                 <span class="line-items">Miel y despensa</span>
             </a>
@@ -2336,7 +2352,7 @@
                 <div class="product-body">
                     <div class="product-meta">
                         <span class="product-cat">${esc(p.catLabel)}</span>
-                        <span class="product-no">N.º ${String(i + 1).padStart(2, "0")}</span>
+                        <span class="product-no"><small>N.º</small>${String(i + 1).padStart(2, "0")}</span>
                     </div>
                     <h3 class="product-title">${esc(p.title)}</h3>
                     <p class="product-desc">${esc(p.desc)}</p>
@@ -2791,6 +2807,12 @@
                 ).join("");
         }
 
+        // Cada línea del índice abre el catálogo en su primer rubro.
+        document.querySelectorAll(".line[data-line]").forEach(a => a.addEventListener("click", () => {
+            const re = new RegExp(a.dataset.line, "i");
+            const btn = [...filterBar.querySelectorAll(".filter-btn")].find(b => re.test(b.textContent));
+            if (btn) btn.click();
+        }));
         filterBar.addEventListener("click", e => {
             const btn = e.target.closest(".filter-btn");
             if (!btn) return;
