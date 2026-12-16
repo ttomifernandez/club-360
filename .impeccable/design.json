@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T22:30:00-03:00",
+  "title": "Design System: GlowVera Premium",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta negro-oliva",
+        "canonical": "oklch(19.5% 0.014 121)",
+        "tonalRamp": [
+          "oklch(15% 0.008 121)",
+          "oklch(26% 0.010 121)",
+          "oklch(38% 0.011 121)",
+          "oklch(50% 0.013 121)",
+          "oklch(62% 0.014 121)",
+          "oklch(74% 0.012 121)",
+          "oklch(85% 0.011 121)",
+          "oklch(95% 0.009 121)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Tinta levantada",
+        "canonical": "oklch(23.6% 0.021 124)",
+        "tonalRamp": [
+          "oklch(15% 0.012 124)",
+          "oklch(26% 0.015 124)",
+          "oklch(38% 0.017 124)",
+          "oklch(50% 0.019 124)",
+          "oklch(62% 0.021 124)",
+          "oklch(74% 0.018 124)",
+          "oklch(85% 0.016 124)",
+          "oklch(95% 0.014 124)"
+        ]
+      },
+      "olive": {
+        "role": "neutral",
+        "displayName": "Oliva profundo",
+        "canonical": "oklch(30.8% 0.034 125)",
+        "tonalRamp": [
+          "oklch(15% 0.020 125)",
+          "oklch(26% 0.023 125)",
+          "oklch(38% 0.027 125)",
+          "oklch(50% 0.031 125)",
+          "oklch(62% 0.033 125)",
+          "oklch(74% 0.029 125)",
+          "oklch(85% 0.026 125)",
+          "oklch(95% 0.023 125)"
+        ]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Dorado de sello",
+        "canonical": "oklch(73.9% 0.105 78)",
+        "tonalRamp": [
+          "oklch(15% 0.061 78)",
+          "oklch(26% 0.072 78)",
+          "oklch(38% 0.084 78)",
+          "oklch(50% 0.095 78)",
+          "oklch(62% 0.103 78)",
+          "oklch(74% 0.091 78)",
+          "oklch(85% 0.081 78)",
+          "oklch(95% 0.071 78)"
+        ]
+      },
+      "gold-soft": {
+        "role": "primary",
+        "displayName": "Dorado claro",
+        "canonical": "oklch(84.7% 0.081 84)",
+        "tonalRamp": [
+          "oklch(15% 0.047 84)",
+          "oklch(26% 0.055 84)",
+          "oklch(38% 0.064 84)",
+          "oklch(50% 0.073 84)",
+          "oklch(62% 0.079 84)",
+          "oklch(74% 0.070 84)",
+          "oklch(85% 0.062 84)",
+          "oklch(95% 0.055 84)"
+        ]
+      },
+      "gold-deep": {
+        "role": "primary",
+        "displayName": "Dorado profundo",
+        "canonical": "oklch(48.5% 0.088 78)",
+        "tonalRamp": [
+          "oklch(15% 0.052 78)",
+          "oklch(26% 0.060 78)",
+          "oklch(38% 0.070 78)",
+          "oklch(50% 0.080 78)",
+          "oklch(62% 0.086 78)",
+          "oklch(74% 0.077 78)",
+          "oklch(85% 0.068 78)",
+          "oklch(95% 0.060 78)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel crema",
+        "canonical": "oklch(94.5% 0.021 86)",
+        "tonalRamp": [
+          "oklch(15% 0.013 86)",
+          "oklch(26% 0.015 86)",
+          "oklch(38% 0.017 86)",
+          "oklch(50% 0.019 86)",
+          "oklch(62% 0.021 86)",
+          "oklch(74% 0.019 86)",
+          "oklch(85% 0.016 86)",
+          "oklch(95% 0.014 86)"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Papel oscuro",
+        "canonical": "oklch(90.6% 0.031 86)",
+        "tonalRamp": [
+          "oklch(15% 0.018 86)",
+          "oklch(26% 0.022 86)",
+          "oklch(38% 0.025 86)",
+          "oklch(50% 0.028 86)",
+          "oklch(62% 0.031 86)",
+          "oklch(74% 0.027 86)",
+          "oklch(85% 0.024 86)",
+          "oklch(95% 0.021 86)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Papel claro",
+        "canonical": "oklch(97.7% 0.013 87)",
+        "tonalRamp": [
+          "oklch(15% 0.007 87)",
+          "oklch(26% 0.009 87)",
+          "oklch(38% 0.010 87)",
+          "oklch(50% 0.011 87)",
+          "oklch(62% 0.012 87)",
+          "oklch(74% 0.011 87)",
+          "oklch(85% 0.010 87)",
+          "oklch(95% 0.009 87)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Filete",
+        "canonical": "oklch(80.1% 0.047 88)",
+        "tonalRamp": [
+          "oklch(15% 0.028 88)",
+          "oklch(26% 0.033 88)",
+          "oklch(38% 0.038 88)",
+          "oklch(50% 0.043 88)",
+          "oklch(62% 0.046 88)",
+          "oklch(74% 0.041 88)",
+          "oklch(85% 0.037 88)",
+          "oklch(95% 0.032 88)"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Filete dorado",
+        "canonical": "rgba(207, 162, 90, 0.28)",
+        "tonalRamp": [
+          "oklch(15% 0.061 78)",
+          "oklch(26% 0.072 78)",
+          "oklch(38% 0.084 78)",
+          "oklch(50% 0.095 78)",
+          "oklch(62% 0.103 78)",
+          "oklch(74% 0.091 78)",
+          "oklch(85% 0.081 78)",
+          "oklch(95% 0.071 78)"
+        ]
+      },
+      "text-soft": {
+        "role": "neutral",
+        "displayName": "Texto suave",
+        "canonical": "oklch(44.4% 0.027 87)",
+        "tonalRamp": [
+          "oklch(15% 0.016 87)",
+          "oklch(26% 0.018 87)",
+          "oklch(38% 0.021 87)",
+          "oklch(50% 0.024 87)",
+          "oklch(62% 0.026 87)",
+          "oklch(74% 0.023 87)",
+          "oklch(85% 0.021 87)",
+          "oklch(95% 0.018 87)"
+        ]
+      },
+      "whatsapp": {
+        "role": "tertiary",
+        "displayName": "Verde WhatsApp",
+        "canonical": "oklch(76.1% 0.201 150)",
+        "tonalRamp": [
+          "oklch(15% 0.118 150)",
+          "oklch(26% 0.139 150)",
+          "oklch(38% 0.161 150)",
+          "oklch(50% 0.183 150)",
+          "oklch(62% 0.198 150)",
+          "oklch(74% 0.176 150)",
+          "oklch(85% 0.155 150)",
+          "oklch(95% 0.137 150)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Lema de la portada, en dos partes; la segunda en dorado."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Título de cada tramo, con ancho máximo de 16 a 18ch."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombre de pieza y subtítulos de bloque."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Número de pieza en la ficha, con cifras tabulares."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Bajadas, descripciones y respuestas, con medida de 46 a 62ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulos en mayúsculas espaciadas: barra, filtros, categoría, epígrafes."
+      },
+      "button-label": {
+        "displayName": "Button label",
+        "purpose": "Texto de los botones de acción."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-tacto",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Curva del transform al presionar un control."
+      },
+      {
+        "name": "duracion-tacto",
+        "value": "0.16s",
+        "purpose": "Duración del scale(0.97) en :active."
+      },
+      {
+        "name": "escala-activa",
+        "value": "scale(0.97)",
+        "purpose": "Respuesta al presionar botones, botón de pieza y botón de WhatsApp."
+      },
+      {
+        "name": "duracion-color",
+        "value": "0.2s ease",
+        "purpose": "Cambios de fondo, texto y borde en hover."
+      },
+      {
+        "name": "duracion-celda",
+        "value": "0.35s ease",
+        "purpose": "Cambio de fondo al hover en celdas del índice de líneas y fichas de pieza."
+      },
+      {
+        "name": "sello-fundido",
+        "value": "opacity 0.9s ease",
+        "purpose": "Aparición del lienzo del sello cuando WebGL está listo."
+      },
+      {
+        "name": "sello-encendido",
+        "value": "1700ms, 1 - (1 - t)^3",
+        "purpose": "Encendido de la luz del sello al cargar."
+      },
+      {
+        "name": "sello-resorte",
+        "value": "k 46, c 12.5",
+        "purpose": "Resorte apenas subamortiguado con el que la luz sigue al puntero."
+      },
+      {
+        "name": "sello-reposo",
+        "value": "2600ms",
+        "purpose": "Tiempo sin puntero tras el cual la luz vuelve a rondar el sello."
+      },
+      {
+        "name": "movimiento-reducido",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "El sello dibuja un cuadro fijo y las transiciones y animaciones se anulan."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1024px"
+      },
+      {
+        "name": "celular",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón sobre la portada",
+      "kind": "button",
+      "refersTo": "button-on-hero",
+      "description": "Acción principal sobre el campo de tinta de la portada; en papel para no competir con el sello dorado.",
+      "html": "<div class=\"ds-field-ink\"><a href=\"#\" class=\"ds-btn ds-btn-hero\"><span>Ver el catálogo</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M12 5v14M6 13l6 6 6-6\"/></svg></a></div>",
+      "css": ".ds-field-ink { background: var(--ink); padding: 2rem; } .ds-btn { display: inline-flex; align-items: center; gap: 0.75rem; border: 0; border-radius: 2px; padding: 1.05rem 2rem; font-size: 0.8rem; letter-spacing: 0.18em; text-decoration: none; cursor: pointer; font-family: var(--font-body); font-weight: 700; text-transform: uppercase; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; } .ds-btn-hero { background: var(--paper); color: var(--ink); } .ds-btn-hero:hover { background: var(--gold-soft); }"
+    },
+    {
+      "name": "Botón sobre oliva",
+      "kind": "button",
+      "refersTo": "button-on-olive",
+      "description": "Acción de la banda de regalos: el único botón dorado, sobre campo oliva.",
+      "html": "<div class=\"ds-field-olive\"><a href=\"#\" class=\"ds-btn2 ds-btn-olive\"><span>Cotizar por WhatsApp</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-field-olive { background: var(--olive); padding: 2rem; } .ds-btn2 { display: inline-flex; align-items: center; gap: 0.75rem; border: 0; border-radius: 2px; padding: 1.05rem 2rem; font-size: 0.8rem; letter-spacing: 0.18em; text-decoration: none; cursor: pointer; font-family: var(--font-body); font-weight: 700; text-transform: uppercase; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn2:active { transform: scale(0.97); } .ds-btn2:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; } .ds-btn-olive { background: var(--gold); color: var(--ink); } .ds-btn-olive:hover { background: var(--gold-soft); }"
+    },
+    {
+      "name": "Botón sobre papel",
+      "kind": "button",
+      "refersTo": "button-on-paper",
+      "description": "Acción sobre papel (cierre): tinta con texto en papel; hover a dorado profundo.",
+      "html": "<div class=\"ds-field-paper2\"><a href=\"#\" class=\"ds-btn3 ds-btn-paper\"><span>Quiero conocer más</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-field-paper2 { background: var(--paper-2); padding: 2rem; } .ds-btn3 { display: inline-flex; align-items: center; gap: 0.75rem; border: 0; border-radius: 2px; padding: 1.05rem 2rem; font-size: 0.8rem; letter-spacing: 0.18em; text-decoration: none; cursor: pointer; font-family: var(--font-body); font-weight: 700; text-transform: uppercase; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn3:active { transform: scale(0.97); } .ds-btn3:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; } .ds-btn-paper { background: var(--ink); color: var(--paper); } .ds-btn-paper:hover { background: var(--gold-deep); }"
+    },
+    {
+      "name": "Barra",
+      "kind": "nav",
+      "refersTo": "navbar",
+      "description": "Banda fija de tinta con filete dorado, enlaces en rótulo y botón de contorno.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">GlowVera</span><div class=\"ds-nav-links\"><a href=\"#\">Inicio</a><a href=\"#\">Catálogo</a><a href=\"#\" class=\"ds-nav-cta\">Solicitar info</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; background: var(--ink); border-bottom: 1px solid var(--rule-dark); padding: 0.9rem 1.5rem; } .ds-nav-brand { font-family: var(--font-display); font-size: 1.4rem; color: var(--gold); } .ds-nav-links { display: flex; align-items: center; gap: 2.25rem; } .ds-nav-links a { font-family: var(--font-body); color: var(--paper); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; transition: color 0.3s; } .ds-nav-links a:hover { color: var(--gold); } .ds-nav-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; } .ds-nav-links .ds-nav-cta { border: 1px solid rgba(243, 236, 221, 0.5); border-radius: 2px; padding: 0.6rem 1.2rem; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1); } .ds-nav-links .ds-nav-cta:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); } .ds-nav-links .ds-nav-cta:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Índice de líneas",
+      "kind": "custom",
+      "refersTo": "line-cell",
+      "description": "Celdas regladas sobre tinta, una por línea de la marca; lo que todavía no se vende va rotulado y sin enlace.",
+      "html": "<div class=\"ds-lines\"><a class=\"ds-line\" href=\"#\"><span class=\"ds-line-name\">Leather</span><span class=\"ds-line-items\">Bolsos, billeteras y cintos de cuero</span></a><a class=\"ds-line\" href=\"#\"><span class=\"ds-line-name\">Gourmet</span><span class=\"ds-line-items\">Miel y despensa</span></a><div class=\"ds-line ds-line-soon\"><span class=\"ds-line-name\">Beauty &amp; Hombre</span><span class=\"ds-line-items\">Próximamente</span></div></div>",
+      "css": ".ds-lines { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--ink); border-top: 1px solid var(--rule-dark); border-bottom: 1px solid var(--rule-dark); } .ds-line { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.9rem 1.5rem 2rem; border-left: 1px solid var(--rule-dark); text-decoration: none; transition: background 0.35s ease; } .ds-line:last-child { border-right: 1px solid var(--rule-dark); } a.ds-line:hover { background: var(--ink-2); } a.ds-line:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; } .ds-line-name { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.1; color: var(--paper); } a.ds-line:hover .ds-line-name { color: var(--gold); } .ds-line-items { font-family: var(--font-body); font-size: 0.9rem; line-height: 1.45; color: rgba(243, 236, 221, 0.72); } .ds-line-soon .ds-line-name { color: rgba(243, 236, 221, 0.55); } .ds-line-soon .ds-line-items { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }"
+    },
+    {
+      "name": "Filtros deslizables",
+      "kind": "chip",
+      "refersTo": "filter-tab",
+      "description": "Pestañas de texto en una sola línea que se desliza, sobre un filete de tinta; la activa lleva subrayado en dorado profundo.",
+      "html": "<div class=\"ds-filters\"><button class=\"ds-filter ds-filter-on\">Todos</button><button class=\"ds-filter\">Mates &amp; Yerberas</button><button class=\"ds-filter\">Bolsos de Cuero</button><button class=\"ds-filter\">Cuchillos</button></div>",
+      "css": ".ds-filters { display: flex; flex-wrap: nowrap; gap: 0 2rem; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; background: var(--paper); border-bottom: 1px solid var(--ink); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent); } .ds-filters::-webkit-scrollbar { display: none; } .ds-filter { flex: 0 0 auto; white-space: nowrap; background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: 0.95rem 0 0.8rem; color: var(--text-soft); font-size: 0.74rem; letter-spacing: 0.18em; cursor: pointer; font-family: var(--font-body); font-weight: 700; text-transform: uppercase; transition: color 0.2s ease, border-color 0.2s ease; } .ds-filter:last-child { margin-right: 3rem; } .ds-filter:hover { color: var(--ink); border-color: var(--rule); } .ds-filter:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; } .ds-filter-on, .ds-filter-on:hover { color: var(--ink); border-color: var(--gold-deep); }"
+    },
+    {
+      "name": "Ficha de pieza",
+      "kind": "card",
+      "refersTo": "piece-card",
+      "description": "Celda de la planilla reglada: foto 4:3, numeral grande, categoría, nombre, precio tabular y botón de pieza.",
+      "html": "<article class=\"ds-piece\"><div class=\"ds-piece-img\"><span class=\"ds-piece-tag\">Nuevo</span></div><div class=\"ds-piece-body\"><div class=\"ds-piece-meta\"><span class=\"ds-piece-cat\">Leather</span><span class=\"ds-piece-no\"><small>N.º</small>01</span></div><h3 class=\"ds-piece-title\">Bolso de cuero</h3><p class=\"ds-piece-desc\">Cuero vacuno curtido, costura a mano y herrajes de bronce.</p><div class=\"ds-piece-foot\"><span class=\"ds-piece-price\">$120.000</span><button class=\"ds-piece-btn\">Agregar</button></div></div></article>",
+      "css": ".ds-piece { max-width: 380px; background: var(--paper); border: 1px solid var(--rule); transition: background 0.35s ease; font-family: var(--font-body); } .ds-piece:hover { background: var(--card); } .ds-piece-img { position: relative; aspect-ratio: 4 / 3; background: var(--paper-2); } .ds-piece-tag { position: absolute; top: 1rem; left: 1rem; background: var(--ink); color: var(--gold-soft); padding: 0.35rem 0.9rem; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; } .ds-piece-body { padding: 1.4rem 1.5rem 1.6rem; } .ds-piece-meta { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.9rem; } .ds-piece-cat { color: var(--gold-deep); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; } .ds-piece-no { font-family: var(--font-display); font-size: 2.75rem; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; } .ds-piece-no small { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--text-soft); margin-right: 0.35em; } .ds-piece-title { margin: 0 0 0.75rem; font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; line-height: 1.12; letter-spacing: -0.01em; color: var(--ink); } .ds-piece-desc { margin: 0 0 1.5rem; font-size: 0.95rem; line-height: 1.6; color: var(--text-soft); } .ds-piece-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; } .ds-piece-price { font-family: var(--font-display); font-size: 1.75rem; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; } .ds-piece-btn { background: var(--ink); color: var(--paper); border: 0; border-radius: 2px; padding: 0.9rem 1.1rem; font-size: 0.72rem; letter-spacing: 0.16em; cursor: pointer; font-family: var(--font-body); font-weight: 700; text-transform: uppercase; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1); } .ds-piece-btn:hover { background: var(--gold-deep); } .ds-piece-btn:active { transform: scale(0.97); } .ds-piece-btn:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }"
+    },
+    {
+      "name": "Sello de agotado",
+      "kind": "chip",
+      "refersTo": "piece-tag-out",
+      "description": "El estado sin stock como sello de goma: papel, borde de tinta y un giro de 4 grados.",
+      "html": "<div class=\"ds-stamp-stage\"><span class=\"ds-stamp\">Agotado</span></div>",
+      "css": ".ds-stamp-stage { background: var(--paper-2); padding: 2rem; } .ds-stamp { display: inline-flex; align-items: center; gap: 0.3rem; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 0; padding: 0.35rem 0.9rem; font-family: var(--font-body); font-size: 0.65rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; transform: rotate(-4deg); }"
+    },
+    {
+      "name": "Pregunta frecuente",
+      "kind": "custom",
+      "refersTo": "faq-item",
+      "description": "Lista reglada de preguntas: filete de tinta para abrir, filete fino entre ítems, sin cajas.",
+      "html": "<div class=\"ds-faq\"><details class=\"ds-faq-item\" open><summary>¿Hacen envíos a todo el país?</summary><p>Sí, enviamos a toda la Argentina. El costo y el plazo se coordinan al confirmar el pedido.</p></details><details class=\"ds-faq-item\"><summary>¿Qué medios de pago aceptan?</summary><p>Mercado Pago o coordinación por WhatsApp.</p></details></div>",
+      "css": ".ds-faq { background: var(--paper); border-top: 1px solid var(--ink); font-family: var(--font-body); color: var(--ink); } .ds-faq-item { border-bottom: 1px solid var(--rule); } .ds-faq-item summary { position: relative; cursor: pointer; list-style: none; padding: 1.15rem 2.5rem 1.15rem 0; font-weight: 600; } .ds-faq-item summary::-webkit-details-marker { display: none; } .ds-faq-item summary::after { content: ''; position: absolute; right: 0.2rem; top: 50%; width: 12px; height: 12px; transform: translateY(-50%); background: linear-gradient(var(--gold-deep), var(--gold-deep)) center / 100% 1px no-repeat, linear-gradient(var(--gold-deep), var(--gold-deep)) center / 1px 100% no-repeat; } .ds-faq-item[open] summary::after { background: linear-gradient(var(--gold-deep), var(--gold-deep)) center / 100% 1px no-repeat; } .ds-faq-item summary:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; } .ds-faq-item > p { margin: 0; padding: 0 2.5rem 1.25rem 0; color: var(--text-soft); line-height: 1.65; max-width: 62ch; }"
+    },
+    {
+      "name": "Botón de WhatsApp",
+      "kind": "button",
+      "refersTo": "wa-float",
+      "description": "Acceso fijo a WhatsApp: cuadrado de 2px en el verde de WhatsApp, quieto, con el tacto de los demás botones.",
+      "html": "<a href=\"#\" class=\"ds-wa\" aria-label=\"Escribir por WhatsApp\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"#fff\" aria-hidden=\"true\"><path d=\"M16 0C7.16 0 0 7.16 0 16c0 3.08.87 5.96 2.39 8.41L0 32l7.83-2.46A15.9 15.9 0 0 0 16 32c8.84 0 16-7.16 16-16S24.84 0 16 0Zm7.5 21.6c-.31.88-1.66 1.63-2.66 1.85-.69.15-1.59.26-4.64-1.01-3.9-1.61-6.43-5.55-6.62-5.8-.19-.26-1.58-2.1-1.58-4.01 0-1.91.97-2.83 1.36-3.23.31-.33.83-.49 1.33-.49l.45.01c.4.02.6.05.86.68.33.79 1.13 2.74 1.23 2.94.1.2.19.47.06.74-.13.27-.25.39-.44.62-.19.23-.38.4-.58.65-.18.21-.38.44-.16.83.23.39 1.01 1.66 2.16 2.69 1.48 1.32 2.68 1.74 3.14 1.93.33.14.73.12.98-.15.3-.33.68-.87 1.05-1.39.27-.37.6-.42.94-.29.35.12 2.21 1.04 2.58 1.23.38.19.63.28.72.43.09.16.09.92-.18 1.79Z\"/></svg></a>",
+      "css": ".ds-wa { display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; background: #25d366; border-radius: 2px; transition: background-color 0.2s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1); } .ds-wa:active { transform: scale(0.97); } .ds-wa:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El catálogo de remate de la cabaña",
+    "overview": "GlowVera se presenta como la planilla de un remate de cabaña: cada producto es una pieza numerada en una grilla reglada, sobre campos enteros de tinta negro-oliva o de papel crema. No hay tarjetas flotando ni sombras; lo que ordena la página son los filetes de 1px, las esquinas rectas, los numerales grandes en Marcellus y los rótulos en mayúsculas espaciadas. El dorado es la tinta de la marca y vive sobre los campos oscuros; sobre papel lo reemplaza un dorado profundo que sí alcanza contraste.\n\nLa página alterna campos completos: barra, portada e índice de líneas en tinta; catálogo en papel; banda de regalos en oliva; cierre en papel oscuro; marca y preguntas en papel; pie en tinta. La densidad es de catálogo impreso: texto alineado a la izquierda, medidas de línea cortas (46 a 62ch), títulos equilibrados y mucho aire vertical entre tramos.\n\nEl único momento autoral de movimiento es el sello de la portada: el logo estampado en dorado sobre cuero, dibujado por un fragment shader propio, con una luz que sigue al puntero. Todo lo demás se queda quieto y responde sólo al tacto. `404.html` y `seguimiento.html` heredan el mismo mundo (tinta, papel, Marcellus, 2px); `admin.html` sólo lleva la marca y no forma parte de este sistema.",
+    "keyCharacteristics": [
+      "Campos enteros de tinta, oliva o papel; nunca tarjetas con sombra sobre un fondo neutro.",
+      "Planilla reglada: filetes de 1px compartidos entre celdas, sin separación entre ellas.",
+      "Piezas numeradas con numeral grande en serif (\"N.º 01\").",
+      "Dorado como tinta de marca sobre oscuro; dorado profundo sobre papel.",
+      "Marcellus en peso único 400 para todo lo que se lee como título; Hanken Grotesk para el resto.",
+      "Estado como sello estampado (\"Agotado\" girado, con borde), no como gris.",
+      "Un solo movimiento autoral (el sello de la portada); el resto es tacto."
+    ],
+    "rules": [
+      {
+        "name": "La Regla del Dorado Sobre Oscuro",
+        "body": "`gold` y `gold-soft` sólo llevan texto o rellenan un control sobre `ink`, `ink-2` u `olive`. Sobre `paper`, `paper-2` o `card` el dorado es siempre `gold-deep`.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Papel en la Portada",
+        "body": "En la portada el dorado es del sello y del lema; el botón va en papel. Un botón dorado sólo aparece donde no compite con el sello (la banda oliva).",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla de los Campos Enteros",
+        "body": "Un tramo es de un solo color de borde a borde. Los cambios de tramo se marcan cambiando de campo o con un filete, no con cajas dentro de cajas.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Peso Único",
+        "body": "Marcellus sólo existe en 400. Nunca se la pide en negrita ni en cursiva; el énfasis se hace con tamaño o con dorado.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla de las Mayúsculas Espaciadas",
+        "body": "Todo rótulo en mayúsculas lleva Hanken Grotesk en 600 o 700 con al menos 0.16em de espaciado. Marcellus no se pone en mayúsculas espaciadas fuera del logo.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla de las Cifras en Columna",
+        "body": "Números de pieza y precios llevan `font-variant-numeric: tabular-nums`.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla de la Línea que se Desliza",
+        "body": "Los filtros de categoría van en una sola línea con desplazamiento horizontal, barra oculta y un fundido de 3rem en el borde derecho que avisa que sigue. Nunca se apilan en dos renglones.",
+        "section": "layout"
+      },
+      {
+        "name": "La Regla de la Planilla",
+        "body": "Nada flota. Si un elemento necesita separarse, se le pone un filete o se cambia el campo; no se le agrega sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do componer cada tramo nuevo como un campo entero de `ink`, `olive`, `paper` o `paper-2`, con el margen lateral `clamp(1.25rem, 5vw, 5rem)` y el contenedor de 1280px.",
+      "Do separar con filetes de 1px (`rule` sobre papel, `rule-dark` sobre oscuro, `ink` para abrir o cerrar un bloque) y compartirlos entre celdas vecinas.",
+      "Do usar `gold-deep` cada vez que haga falta un acento sobre papel; `gold` y `gold-soft` sólo sobre oscuro.",
+      "Do numerar las piezas con el numeral grande en Marcellus y cifras tabulares, y mostrar el precio en la misma familia.",
+      "Do mantener Marcellus en 400 y dejar los rótulos en Hanken Grotesk en mayúsculas con 0.16em o más.",
+      "Do dar a todo control presionable `transform: scale(0.97)` al `:active`, con `cubic-bezier(0.23, 1, 0.32, 1)` en 0.16 s, y cambios de color de 0.2 s.",
+      "Do mostrar el estado como sello (\"Agotado\" con borde y girado) o como rótulo (\"Próximamente\"), y dejar sin enlace lo que todavía no se vende.",
+      "Do rotular \"Imagen ilustrativa\" toda imagen de ambiente, en el epígrafe, y reservar la foto de la ficha para el producto real.",
+      "Do respetar `prefers-reduced-motion`: el sello queda en un cuadro fijo y las transiciones se anulan.",
+      "Do mantener el botón de WhatsApp y el camino al catálogo a un gesto de distancia en cualquier tramo."
+    ],
+    "donts": [
+      "Don't poner texto ni rellenos en `gold` o `gold-soft` sobre `paper`, `paper-2` o `card`.",
+      "Don't agregar sombras, vidrio esmerilado ni radios mayores a 2px a fichas, bandas o botones; la planilla es plana.",
+      "Don't separar las fichas con espacio entre ellas ni envolverlas en tarjetas: la grilla es una sola planilla reglada.",
+      "Don't apilar los filtros en varios renglones ni convertirlos en píldoras.",
+      "Don't sumar un segundo movimiento autoral: sin apariciones al desplazar, sin pulsos, sin botones que se levantan al hover. El sello de la portada es el único.",
+      "Don't pedir Marcellus en negrita, cursiva o mayúsculas espaciadas.",
+      "Don't usar el verde de WhatsApp fuera de las acciones que abren WhatsApp.",
+      "Don't publicar promesas de salud ni la palabra \"suplemento\", ni inventar testimonios, cifras o certificaciones; toda afirmación de origen o material tiene que poder sostenerse (Ley 24.240).",
+      "Don't usar una imagen de ambiente como foto de un producto en venta."
+    ]
+  }
+}
