@@ -1,4 +1,4 @@
-# Bienestar Rural 360 — https://club-360-eight.vercel.app
+# GlowVera — https://club-360-eight.vercel.app
 # Todos los bots (incluidos GPTBot, ClaudeBot, PerplexityBot, Google-Extended)
 # son bienvenidos en la tienda. El panel y la API no son contenido.
 

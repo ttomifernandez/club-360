@@ -74,7 +74,7 @@ export default async function handler(request, response) {
   const preference = {
     items: prefItems,
     external_reference: order.id,
-    statement_descriptor: "BIENESTAR RURAL",
+    statement_descriptor: "GLOWVERA",
     payer: {
       name: order.customer_name || undefined,
       email: order.customer_email || undefined,

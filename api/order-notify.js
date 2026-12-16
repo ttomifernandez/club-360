@@ -51,7 +51,7 @@ export default async function handler(request, response) {
 
   const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:0 auto;color:#17211d">
     <div style="background:#174f3d;color:#fff;padding:22px 24px;border-radius:14px 14px 0 0">
-      <div style="font-size:13px;opacity:.85;letter-spacing:.08em;text-transform:uppercase">Bienestar Rural 360</div>
+      <div style="font-size:13px;opacity:.85;letter-spacing:.08em;text-transform:uppercase">GlowVera</div>
       <h1 style="margin:6px 0 0;font-size:22px">Pedido nuevo #${esc(order.order_number)}</h1>
     </div>
     <div style="border:1px solid #e5e9e6;border-top:0;border-radius:0 0 14px 14px;padding:24px">

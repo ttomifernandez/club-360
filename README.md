@@ -1,4 +1,4 @@
-# Bienestar Rural 369
+# GlowVera
 
 Catálogo de productos rurales, mates y cuchillería artesanal junto con una línea de artículos de cuero premium.
 

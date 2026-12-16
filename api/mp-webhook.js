@@ -43,7 +43,7 @@ async function sendCustomerEmail(order, origin) {
   const money = "$" + Number(order.total || 0).toLocaleString("es-AR");
   const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:520px;margin:0 auto;color:#0f172a">
     <div style="background:#047857;color:#fff;padding:24px;border-radius:14px 14px 0 0;text-align:center">
-      <div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85">Bienestar Rural 360</div>
+      <div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85">GlowVera</div>
       <h1 style="margin:8px 0 0;font-size:23px">¡Recibimos tu pago!</h1>
     </div>
     <div style="border:1px solid #e2e8f0;border-top:0;border-radius:0 0 14px 14px;padding:26px;text-align:center">
