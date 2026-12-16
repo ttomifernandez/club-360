@@ -1897,6 +1897,25 @@
         .product-img { aspect-ratio: 1 / 1; background: var(--card); }
         @media (max-width: 1024px) { .line + .line, .line:nth-child(n + 3) { border-color: var(--rule); } }
 
+
+        /* --- Tarjetas sueltas: cada pieza es una ficha propia, con aire alrededor --- */
+        .products-grid { gap: 2rem 1.75rem; border-left: 0; padding-top: 2.25rem; }
+        .product-card {
+            background: var(--card); border: 1px solid var(--rule);
+            transition: border-color 0.2s ease, transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .product-card:hover { background: var(--card); border-color: var(--ink); }
+        @media (hover: hover) and (pointer: fine) { .product-card:hover { transform: translateY(-3px); } }
+        .product-body { padding: 1.25rem 1.35rem 1.35rem; }
+        .product-title { font-size: 1.4rem; margin-bottom: 0.4rem; }
+        .product-desc {
+            font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.1rem;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .product-footer { border-top: 0; padding-top: 0; align-items: center; }
+        .product-price .price-value { font-size: 1.6rem; }
+        @media (max-width: 768px) { .products-grid { gap: 1.25rem; padding-top: 1.5rem; } }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.001ms !important;
@@ -2396,17 +2415,13 @@
                         : p.discount ? `<span class="product-tag discount"><span class="material-symbols-outlined">sell</span> ${esc(p.discount)}</span>` : ""}
                 </div>
                 <div class="product-body">
-                    <div class="product-meta">
-                        <span class="product-cat">${esc(p.catLabel)}</span>
-                        <span class="product-no"><small>N.º</small>${String(i + 1).padStart(2, "0")}</span>
-                    </div>
                     <h3 class="product-title">${esc(p.title)}</h3>
                     <p class="product-desc">${esc(p.desc)}</p>
                     <div class="product-footer">
                         <div class="product-price">
-                            <span class="price-old">${fmt(p.priceOld)}</span>
+                            ${p.priceOld > p.price ? `<span class="price-old">${fmt(p.priceOld)}</span>` : ""}
                             <span class="price-value">${fmt(p.price)}</span>
-                            <span class="price-label">Precio socio</span>
+                            ${p.priceOld > p.price ? `<span class="price-label">Precio socio</span>` : ""}
                         </div>
                         <button class="product-btn" data-add="${esc(p.id)}" ${soldOut(p) ? "disabled" : ""}>
                             <span class="material-symbols-outlined">${soldOut(p) ? "block" : "add_shopping_cart"}</span> ${soldOut(p) ? "Agotado" : "Agregar"}
